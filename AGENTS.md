@@ -1,11 +1,26 @@
-# AGENTS.md
+# nuncio
 
-The guidance for this repository lives in [`CLAUDE.md`](CLAUDE.md). It is
-tool-agnostic despite the filename: what it documents is the repo's
-architecture, build and quality gates, conventions, and testing standards.
+Level: Installed by others
 
-**Read [`CLAUDE.md`](CLAUDE.md) before working here**, whichever agent you are.
+Read [AGENTS.workflow.md](AGENTS.workflow.md) before starting. The project rules there apply to every agent.
 
-This file is deliberately a pointer, not a copy. It previously held a
-near-verbatim duplicate of `CLAUDE.md` differing only in the title line, which
-would have drifted out of sync the first time either file was edited.
+Use `KofTwentyTwo/standards` on `main` at `~/.local/share/standards`. For a fresh copy, run `git clone --depth 1 --branch main git@git.kof22.com:KofTwentyTwo/standards.git ../kof-standards` in bash.
+Read `CORE.md`, `practice/agents.md`, `code/README.md` and `practice/changes.md`. For the files you change, see `code/rust.md`, `code/typescript.md`.
+
+## Commands
+
+```bash
+cargo fmt --all -- --check && cargo check-all && cargo test-all
+```
+
+## Map
+
+`crates/` holds the library and daemon workspace. `.cargo/config.toml` defines the check and test aliases.
+
+## Traps
+
+Keep protocol and credential handling in the daemon. Use synthetic mail and calendars and pass the full test gate before committing.
+
+## Differences
+
+None.
